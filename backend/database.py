@@ -47,6 +47,9 @@ AsyncSessionLocal: async_sessionmaker[AsyncSession] = async_sessionmaker(
     autocommit=False,
 )
 
+async def get_db():
+    async with async_session() as session:
+        yield session
 
 # ─────────────────────────────────────────────
 # Lifecycle — init & teardown

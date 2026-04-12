@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  nexus-frontend:
+    image: nginx:alpine
+    container_name: nexus-nginx
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # Mapping file konfigurasi
+      - ./deploy-nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      # Mapping file website (Production)
+      - ./deploy-nginx/www-prod:/usr/share/nginx/html/prod:ro
+      # Mapping file website (Demo)
+      - ./deploy-nginx/www-demo:/usr/share/nginx/html/demo:ro
+    networks:
+      - nexus-network
+
+networks:
+  nexus-network:
+    driver: bridge # Gunakan network yang sama dengan backend kamu agar bisa komunikasi
